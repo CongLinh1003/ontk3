@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+</head>
+<body>
+<h1 th:if="${departmentId != null}">
+    Employees in Department [[${departmentId}]]
+</h1>
+<h1 th:if="${departmentId == null}">
+    Employee List
+</h1>
+
+<a th:href="@{/employees/new}">Create Employee</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Position</th>
+        <th>Salary</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.id}"></td>
+        <td th:text="${employee.firstName + ' ' + employee.lastName}"></td>
+        <td th:text="${employee.email}"></td>
+        <td th:text="${employee.position}"></td>
+        <td th:text="${employee.salary}"></td>
+        <td>
+            <a th:href="@{/employees/new}">Create Employee</a>
+            <form th:action="@{/employees/{id}/delete(id=${employee.id})}"
+                  method="post"
+                  style="display:inline"
+                  onsubmit="return confirm('Are you sure to delete this employee?');">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

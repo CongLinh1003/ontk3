@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Department Employee Statistics</title>
+</head>
+<body>
+
+<h1>Department Employee Statistics</h1>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Department ID</th>
+        <th>Department Name</th>
+        <th>Employee Count</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item, statIndex : ${stats}">
+        <td th:text="${statIndex.index + 1}"></td>
+        <td th:text="${item.departmentId}"></td>
+        <td>
+            <a th:href="@{/employees(departmentId=${item.departmentId})}"
+               th:text="${item.departmentName}">
+            </a>
+        </td>
+
+        <td th:text="${item.employeeCount}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
